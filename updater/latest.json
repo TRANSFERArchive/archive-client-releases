@@ -1,23 +1,23 @@
 {
-  "version": "0.5.3",
-  "notes": "FORA Client v0.5.3\n<!-- minEngineVersion: 0.5.0 -->",
-  "pub_date": "2026-11-30T20:13:49Z",
+  "version": "0.5.4",
+  "notes": "FORA Client v0.5.4\n<!-- minEngineVersion: 0.5.0 -->",
+  "pub_date": "2026-12-02T03:32:22Z",
   "platforms": {
     "darwin-aarch64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTRUxOeWxOMzBkcWFVaEE4WTRab0NHU0Z0TFNEL3ZuS2NlLzZWUjdLekFwUnZRNkVwajRlYWw4TFlGNFpjK0ExTStycTZyMU1CVnVrUThCeU82QXV4SGtWVjRia21BMXc0PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2MDY4OTUxCWZpbGU6Zm9yYS1jbGllbnRfYWFyY2g2NC5hcHAudGFyLmd6CmxjbUlCY1Y4a2pyb3dUbS8yNG55dkJWVUtwU1FsdHZ5bStxa1NyK01LNHQ1SzhQZmx1c1FhYVlNK0UxYkV2aCs1ejZFcGxoY3FyVU9MRThrSEgyNkRBPT0K",
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTRUxOeWxOMzBkcWRjR2xqNGdiZVVwZ1ZNUnRoV3c4aXVhNUMxQXUzM1RGVEUycUkyV0M5TXFlN0U2V1dsS3JkZ2NRaFZ0THRQZkZFejdMTmk4d1hPeG9TeHQ1Nk42VWdZPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2MTgxMzMwCWZpbGU6Zm9yYS1jbGllbnRfYWFyY2g2NC5hcHAudGFyLmd6CkdKVDAzTTBnZDJheExDa3J2dGZ4Y0ZUN1pjTm14L0Q5eUEzbjBvRHZzL1VpaGFXYXoyS1JhYm1STjFZTUZwcXVmNExtUWRSb0xiNjVTc0FESWtBd0N3PT0K",
       "url": "https://transferarchive.github.io/archive-client-releases/updater/fora-client_aarch64.app.tar.gz"
     },
     "darwin-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTRUxOeWxOMzBkcVVQUXFxamVVSmRmSENNVFRzOWJ5ek5sRjZTUFR4UjhIWE1qdjMxeDFBRXdTMGplZlBYdlN4azhxTUpJUFVoUlNMckhrRGVjbENBYnJTTDB4ZDljQVE4PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2MDY5MDA5CWZpbGU6Zm9yYS1jbGllbnRfeDg2XzY0LmFwcC50YXIuZ3oKQTlsMUhiMnNDSFhkUXJPcVIyOHl2MWVzbzhTS3hVbFMwSzFLdEYvb09aZGJJbVpzS2hnT0E1OUVramQ4N2dPVm5QWWJoRjFEU3FNbEpPOU9FOWpSQWc9PQo=",
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTRUxOeWxOMzBkcVIxY2ZWWUl1ZDJrTGFKcS92dE84cXRQY1N2WWFLMkVyL0ZUNFhOaUo5NnZnbUlvZklzMllNMkpzRW10TWJDbXFidzAzdjFpcVFXN3lOdi9yKzlHTFFjPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2MTgxMzY0CWZpbGU6Zm9yYS1jbGllbnRfeDg2XzY0LmFwcC50YXIuZ3oKMVdiZFdIU1lhb1pxWTV2cE5sMFRmakI2Q1I0SVhORHRZL0I3dUV0M0ZEODhITE1XWE9BVTU5MTJDUXFjOXJUeEZPR2duakhuVGtzQjFwVnNWQ0RJQlE9PQo=",
       "url": "https://transferarchive.github.io/archive-client-releases/updater/fora-client_x86_64.app.tar.gz"
     },
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTRUxOeWxOMzBkcWRLaXJYWnhvR1dOUk1Vc3BsNjNVTjNGeiswSld0QzgrS1dER1RWZTJ3MXZFT3lNdUFTOHVDUGNXZk03K1FlcVN3VUFxUTBkQ29DYWNTUW5wL0toQlFBPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2MDY5NTkwCWZpbGU6Rk9SQSBDbGllbnRfMC41LjNfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuNS4zCjdPSk9lUXJlSy9oNnF4eEZWVHNVNnlLN1JDVC9mN1pQeFdNWEQvcUgyWElTU0pVSjlHTXUrdVIvTDZSbmZMcmkrV1M5WG9oR2VPM1FkbHh4TTRTOUJBPT0K",
-      "url": "https://transferarchive.github.io/archive-client-releases/updater/fora-client_0.5.3_x64-setup.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTRUxOeWxOMzBkcVZQVTJoVy9ORzNkY09neHdyd3ZRekZzc1FRWUxBRVpCdHREVnVMOWpJWnBsMGt2NkIyNHdtdW5Ea3ZqMHIzWnJkbENDdUVaMktUbVlxY0ZkTHhpRUFBPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2MTgyMjk3CWZpbGU6Rk9SQSBDbGllbnRfMC41LjRfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuNS40Cll0bUlYTXRVenhsZXhiSFJHT2lzWUo0NDZtc2lOdytaYWNRWTdmQVNIRVA1QU92dytYbXVZRjhQMEFibkZLdXBFRmgvVHdLeVROTFRiQlhxaTVsSkJnPT0K",
+      "url": "https://transferarchive.github.io/archive-client-releases/updater/fora-client_0.5.4_x64-setup.exe"
     },
     "linux-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTRUxOeWxOMzBkcVRzYmFMWUZWZHl3Y1pOV3NLSDZsK1VILzR2eUZWQlJjVmVuaVBBUlBhYWFmaGprcDRneXR3WDdQSXRLQzVZNjc4ZGxQVWJrL3NRZi9YVysrREVBdlFnPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2MDY5NTQ0CWZpbGU6Rk9SQSBDbGllbnRfMC41LjNfYW1kNjQuQXBwSW1hZ2UJdmVyc2lvbjowLjUuMwpxTEV5MDZvTnlMVkhsTzB2blUyZUNKWGJCRGptb1lwNjFHUzRwR3ZsOWZmb2JYRzNiV0taaE1TQ1NUdVR3V200STNReVFUUWxJNWxUVk1CQ1dLZldEQT09Cg==",
-      "url": "https://transferarchive.github.io/archive-client-releases/updater/fora-client_0.5.3_amd64.AppImage"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTRUxOeWxOMzBkcWQyT3JkN3VKL1FwU1hKY3hjSUIxNk9laEt4TS9PYmNmT29hZFB4UEZlZXBPRGFUT3NyMjFwZEV0NWFyZzdXUWlrK01SeEw2ZVFnLzk0ZUxKWkkvQ3c4PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2MTgxOTM4CWZpbGU6Rk9SQSBDbGllbnRfMC41LjRfYW1kNjQuQXBwSW1hZ2UJdmVyc2lvbjowLjUuNApzNGZMSEtMTHlVTmlVTDlkK3BNSlMxUW14bDFnZEwrS1k1Q3NDTkY3SVVYZTl4SGUySHQvaEhxanFtZ3BDR1ZjeExpd3B5SE1NU0crTzdnbzJpKzlCZz09Cg==",
+      "url": "https://transferarchive.github.io/archive-client-releases/updater/fora-client_0.5.4_amd64.AppImage"
     }
   }
 }
