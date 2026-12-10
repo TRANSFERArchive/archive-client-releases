@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src https: data:">
+<meta name="referrer" content="no-referrer">
+<title>FORA Engine 0.10.0 release notes</title>
+<style>
+  :root { color-scheme: light dark; --fg: #1f2328; --muted: #59636e; --bg: #ffffff; --rule: #d1d9e0; --code: #f6f8fa; --link: #0969da; }
+  @media (prefers-color-scheme: dark) {
+    :root { --fg: #e6edf3; --muted: #9198a1; --bg: #0d1117; --rule: #3d444d; --code: #151b23; --link: #4493f8; }
+  }
+  html { background: var(--bg); }
+  body { margin: 0 auto; max-width: 72ch; padding: 2rem 1rem 4rem; color: var(--fg); background: var(--bg);
+    font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; overflow-wrap: anywhere; }
+  header { color: var(--muted); font-size: 0.875rem; border-bottom: 1px solid var(--rule); padding-bottom: 0.5rem; }
+  h1, h2, h3, h4 { line-height: 1.25; margin: 1.75rem 0 0.75rem; }
+  h1 { font-size: 1.75rem; } h2 { font-size: 1.375rem; } h3 { font-size: 1.125rem; }
+  a { color: var(--link); }
+  .anchor { display: none; }
+  code, pre { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.875em; background: var(--code); border-radius: 4px; }
+  code { padding: 0.1em 0.3em; }
+  pre { padding: 0.75rem 1rem; overflow-x: auto; }
+  pre code { padding: 0; background: none; }
+  table { border-collapse: collapse; display: block; overflow-x: auto; }
+  th, td { border: 1px solid var(--rule); padding: 0.25rem 0.75rem; text-align: left; }
+  blockquote { margin: 0; padding-left: 1rem; color: var(--muted); border-left: 3px solid var(--rule); }
+  li + li { margin-top: 0.25rem; }
+</style>
+</head>
+<body>
+<header>FORA Engine release notes</header>
+<main>
+<div class="markdown-heading"><h2 class="heading-element">Engine 0.10.0</h2><a id="user-content-engine-0100" class="anchor" aria-label="Permalink: Engine 0.10.0" href="#engine-0100"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<div class="markdown-heading"><h3 class="heading-element">Removed</h3><a id="user-content-removed" class="anchor" aria-label="Permalink: Removed" href="#removed"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<ul>
+<li>
+<strong>Breaking change, permanent:</strong> Forager is removed from the engine, with no compatibility layer and no migration path. <code>POST /api/v1/llm/query</code>, <code>POST /api/v1/llm/stream</code>, <code>GET /api/v1/llm/health</code> and <code>POST /api/v1/llm/reindex</code> now return 404. FORA Client 0.6.1 and older show a Forager error against this engine; Client 0.7.0 and later don't call these routes. The engine no longer reads <code>LLM_BACKEND</code>, the <code>LLM_SIDECAR_*</code> variables or the other <code>LLM_*</code> settings. A Compose file that still sets them needs no edit: the engine ignores them and starts normally, whatever their values. Saving, uploading, deleting and copying files no longer notify a search index. The plaintext mirror is unaffected and still receives every write. The archive has no search until search returns in Engine 0.11.0 (#916).</li>
+</ul>
+<div class="markdown-heading"><h3 class="heading-element">Added</h3><a id="user-content-added" class="anchor" aria-label="Permalink: Added" href="#added"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<ul>
+<li>Whole-archive export. <code>POST /api/v1/exports/archive</code> streams the owner's committed private archive as a ZIP with a <code>manifest.json</code>. The ZIP is protected with an export passphrase (AES-256) unless the owner asks for an unprotected export. The route needs the archive owner's session with the AccessKey. The engine holds the export passphrase in memory for the export only, and never logs or stores it. FORA Client 0.7.0 offers the export in <strong>Settings</strong> (#701). An export that fails part-way doesn't write the ZIP's index, so the partial download doesn't open as an archive that looks complete (#945). One case remains: if a plain export fails shortly after a ZIP-format file stored in the archive, such as an older export, the partial download can open as that file. Passphrase-protected exports are not affected.</li>
+<li>Whole-archive restore onto a new engine. <code>POST /api/v1/imports/archive/plan</code> checks an export's manifest and starts a restore. <code>PUT /api/v1/imports/archive/{importId}/files/{path}</code> receives each file and checks its length and digest against the manifest. <code>POST /api/v1/imports/archive/{importId}/complete</code> checks that every file arrived and ends the restore, and <code>DELETE /api/v1/imports/archive/{importId}</code> discards it. <code>GET /api/v1/imports/archive</code> reports a restore that is waiting, so the client can resume one that a disconnect or an engine restart interrupted. The routes need the archive owner's session with the AccessKey. The engine restores only into an archive that has no files (<code>409 import_destination_populated</code>), and runs one restore at a time. The export passphrase stays in the desktop client: the engine receives only the manifest and the file contents. FORA Client 0.7.0 offers <strong>Restore from export</strong> when it sets up an archive (#702, #703).</li>
+</ul>
+<div class="markdown-heading"><h3 class="heading-element">Security</h3><a id="user-content-security" class="anchor" aria-label="Permalink: Security" href="#security"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<ul>
+<li>Grant mirror cleanup authority only to a folder the engine created in a parent no other account can write. The ownership marker is written through the handle the folder was created with, and <code>cleanup=true</code> refuses a folder whose device and inode differ from the recorded ones. Mirrors whose cleanup authority predates this release lose <code>cleanup=true</code>; delete them with <code>cleanup=false</code> (#911).</li>
+<li>The engine image installs Tailscale 1.106.4 instead of 1.104.2. Tunnels between two peers that both run Tailscale 1.106 or later add an ML-KEM-768 key agreement to the WireGuard handshake, so they stay confidential if either X25519 or ML-KEM-768 holds. A peer on an older Tailscale falls back to the classical handshake. The new binaries are built with Go 1.27.4, which keeps the CVE-2026-111943 chain distrust fix (#941).</li>
+</ul>
+<div class="markdown-heading"><h3 class="heading-element">Changed</h3><a id="user-content-changed" class="anchor" aria-label="Permalink: Changed" href="#changed"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<ul>
+<li>The engine now keeps the plaintext mirror of the private <code>/archive</code> tree at <code>APP_PATH/archive</code> by default and ignores <code>LLM_SIDECAR_SHARED_PLAINTEXT_MIRROR_ROOT</code>. Before, an installed engine had this mirror only because its Compose file set that variable to <code>/app/archive</code>: the mirror list (<code>APP_PATH/mirrors.json</code>) is not on a volume, so it is lost whenever the container is replaced, and the engine rebuilt the mirror from the variable at each start. The engine now installs the mirror at startup when no saved mirror covers <code>APP_PATH/archive</code>, and puts it back whenever mirrors are listed, so deleting or pausing it does not stop it. A saved entry for that folder is reused, whether relative (<code>archive</code>) or absolute (<code>/app/archive</code>). <code>cleanup=true</code> is refused for it. Installed engines keep the mirror they had, and a Compose file that still sets the variable needs no edit: the mirror ignores any value, including one outside the allowed mirror roots, which used to log a startup error. The mirror jail and <code>FORA_MIRROR_ALLOWED_ROOTS</code> are unchanged. An archive restored onto a new engine is now mirrored without the client creating a mirror (#467, #916).</li>
+<li>An engine identity record with <code>engineKeyEpoch</code> above 1 or a non-Ed25519 <code>audienceDid</code> now stops startup with "written by a newer engine; upgrade, do not delete" instead of calling the record malformed. The record format is now documented as a contract between engine versions (#870).</li>
+</ul>
+<div class="markdown-heading"><h3 class="heading-element">Fixed</h3><a id="user-content-fixed" class="anchor" aria-label="Permalink: Fixed" href="#fixed"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<ul>
+<li>A mirror that fails a file write, file delete or directory creation no longer stops the same change from reaching the other mirrors. Each failure is logged with its mirror id, and the call still returns the first error (#467).</li>
+<li>The engine no longer accepts archive changes while a restore from an export is waiting. Before, a member whose client still offered <strong>Initialize Archive</strong> during an interrupted restore (FORA Client 0.6.1 and earlier) could start an empty archive on top of the half-restored one, and resuming the restore then overwrote files such as the inventory. Any other save was accepted too. Now the file routes (<code>PUT</code> and <code>DELETE /api/v1/files/...</code>, <code>PUT /api/v1/files/upload/...</code>, <code>POST /api/v1/mkdir/...</code>, <code>POST /api/v1/cp</code>) and a <code>POST /api/v1/batch</code> that changes anything answer <code>409</code> with code <code>import_in_progress</code> until the restore is completed or discarded, and nothing is saved. The member sees "A restore from an export is waiting on this engine, so the archive can't be changed yet. Resume or discard the restore first. If FORA doesn't show the waiting restore, update FORA Client." Reading, read-only batches, unlock and the restore routes are not affected. The same routes also refuse, at all times, to write, delete or copy onto the engine's restore records under <code>/.fora-import</code> (<code>403</code>, code <code>reserved_path</code>) (#980).</li>
+<li>A restore can finish when <code>/archive</code> holds files the export doesn't contain, for example ones an older engine let the member save while the restore waited. Completion used to refuse with <code>import_incomplete</code>, and with the change above those files could no longer be deleted, so only Discard was left, which deletes them. Now <code>POST /api/v1/imports/archive/{importId}/complete</code> moves such entries, keeping their paths, to <code>/archive/restore-leftovers/&lt;first 12 characters of the import ID&gt;/</code> in the commit that ends the restore, and lists them under <code>movedAside</code>. Files the export does contain are still restored from it (#980).</li>
+<li>Unlock (<code>POST /api/v1/session/access-key</code>) no longer waits on <code>tailscale status</code>, the Kubo and Cluster ID lookups, or a read of the whole activity feed before it responds. The engine now records the <code>node_online</code> activity in the background after unlock, as it already does at startup (#466).</li>
+</ul>
+<div class="markdown-heading"><h3 class="heading-element">Compatibility</h3><a id="user-content-compatibility" class="anchor" aria-label="Permalink: Compatibility" href="#compatibility"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<ul>
+<li>Engine 0.10.0 needs FORA Client 0.7.0 or later. Update every desktop to Client 0.7.0 first, then upgrade the engine with <strong>Upgrade FORA Engine</strong>. The managed engine feed for 0.10.0 reports <code>minClientVersion: 0.7.0</code>, so Client 0.6.1 and older show <strong>requires client 0.7.0+</strong> and can't start the upgrade.</li>
+<li>A desktop still on Client 0.6.1 or older can connect to an engine that is already on 0.10.0, but its Forager assistant shows an error, because the engine no longer answers Forager requests. Update that desktop to Client 0.7.0.</li>
+<li>Forager is removed for good, with no migration path. When the engine still runs Forager, the managed upgrade from Client 0.7.0 removes the Forager services and settings from the engine's Compose file, and may delete the Forager search index once the new engine is healthy. Your archive and its plaintext mirror are not changed. The archive has no search until search returns in Engine 0.11.0.</li>
+<li>Whole-archive export and restore need Client 0.7.0 and Engine 0.10.0 together. To restore onto a new engine, upgrade it to 0.10.0 before you restore.</li>
+<li>Update Tailscale to 1.106 or later on every device you use with FORA, and turn on its automatic updates. FORA doesn't install Tailscale on your computer. The FORA Client reaches your engine through your own Tailscale app. When both devices run Tailscale 1.106 or later, their tunnel adds an ML-KEM-768 key agreement to the WireGuard handshake, so it stays secure as long as either one is unbroken. The 0.10.0 engine image runs 1.106 (#941). If your device runs an older Tailscale, FORA still connects, but your tunnel to the engine quietly falls back to the standard WireGuard handshake. On Windows, or on macOS with Tailscale downloaded from Tailscale, select <strong>Automatically install updates</strong> in the Tailscale menu. On macOS with Tailscale from the App Store, turn on automatic updates in the App Store. On Linux, run <code>tailscale set --auto-update</code> (#942). <a href="https://tailscale.com/blog/pqc-key-exchange" rel="nofollow">Tailscale post</a>
+</li>
+<li>Trust admins: before upgrading, open the <a href="https://console.tailscale.com/admin/machines" rel="nofollow">Machines</a> page of the Tailscale admin console, check the <strong>Version</strong> column, and update any member device below 1.106. In <a href="https://console.tailscale.com/admin/settings/device-management" rel="nofollow">Device management</a>, turn on <strong>Auto-update new devices</strong>, which applies only to devices that join afterwards.</li>
+</ul>
+</main>
+</body>
+</html>
