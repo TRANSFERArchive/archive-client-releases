@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src https: data:">
+<meta name="referrer" content="no-referrer">
+<title>FORA Engine 0.10.1 release notes</title>
+<style>
+  :root { color-scheme: light dark; --fg: #1f2328; --muted: #59636e; --bg: #ffffff; --rule: #d1d9e0; --code: #f6f8fa; --link: #0969da; }
+  @media (prefers-color-scheme: dark) {
+    :root { --fg: #e6edf3; --muted: #9198a1; --bg: #0d1117; --rule: #3d444d; --code: #151b23; --link: #4493f8; }
+  }
+  html { background: var(--bg); }
+  body { margin: 0 auto; max-width: 72ch; padding: 2rem 1rem 4rem; color: var(--fg); background: var(--bg);
+    font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; overflow-wrap: anywhere; }
+  header { color: var(--muted); font-size: 0.875rem; border-bottom: 1px solid var(--rule); padding-bottom: 0.5rem; }
+  h1, h2, h3, h4 { line-height: 1.25; margin: 1.75rem 0 0.75rem; }
+  h1 { font-size: 1.75rem; } h2 { font-size: 1.375rem; } h3 { font-size: 1.125rem; }
+  a { color: var(--link); }
+  .anchor { display: none; }
+  code, pre { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.875em; background: var(--code); border-radius: 4px; }
+  code { padding: 0.1em 0.3em; }
+  pre { padding: 0.75rem 1rem; overflow-x: auto; }
+  pre code { padding: 0; background: none; }
+  table { border-collapse: collapse; display: block; overflow-x: auto; }
+  th, td { border: 1px solid var(--rule); padding: 0.25rem 0.75rem; text-align: left; }
+  blockquote { margin: 0; padding-left: 1rem; color: var(--muted); border-left: 3px solid var(--rule); }
+  li + li { margin-top: 0.25rem; }
+</style>
+</head>
+<body>
+<header>FORA Engine release notes</header>
+<main>
+<div class="markdown-heading"><h2 class="heading-element">Engine 0.10.1</h2><a id="user-content-engine-0101" class="anchor" aria-label="Permalink: Engine 0.10.1" href="#engine-0101"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<div class="markdown-heading"><h3 class="heading-element">Fixed</h3><a id="user-content-fixed" class="anchor" aria-label="Permalink: Fixed" href="#fixed"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<ul>
+<li>Restoring a large archive spends less time pinning each file. After the first full pin, the engine asks Kubo to pin the changes since the previous archive root and keeps that root pinned. It pins in full again when a restore finishes or an incremental pin fails. Other members still pin each root in full (#969).</li>
+<li>Extra mirrors added through the API now survive container replacement. Engine 0.10.1 keeps the list in <code>APP_PATH/.wnfs/mirrors.json</code> on the existing volume. It moves an old list there at startup if the list is still present. The rules for allowed folders and cleanup are unchanged (#1008).</li>
+<li>When an offline peer's public tree is missing from the local cache, the activity feed skips that peer immediately. It no longer waits for a network request or reports a timeout for that peer.</li>
+</ul>
+<div class="markdown-heading"><h3 class="heading-element">Security</h3><a id="user-content-security" class="anchor" aria-label="Permalink: Security" href="#security"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<ul>
+<li>Peer discovery keeps one entry per Tailscale address and at most 256 entries in total. A device that changes its identity can no longer grow the registry without limit. When the registry is full, a new peer replaces the offline peer seen longest ago. If all peers are online, the engine ignores the newcomer (#986).</li>
+<li>Activity feed requests read from at most 32 peers, with an eight-second limit per peer and a 20-second limit overall. If a peer takes too long, the engine reports an incomplete feed and returns the available activity. Public writes can continue while it waits for peers (#987).</li>
+</ul>
+<div class="markdown-heading"><h3 class="heading-element">Compatibility</h3><a id="user-content-compatibility" class="anchor" aria-label="Permalink: Compatibility" href="#compatibility"><span aria-hidden="true" class="octicon octicon-link"></span></a></div>
+<ul>
+<li>Use Client 0.7.0 or later for the managed upgrade. If you already have Client 0.7.0, you can upgrade the engine directly.</li>
+<li>Before upgrading from Engine 0.10.0 or earlier, record any extra mirrors you added through the API. Add them again after the upgrade. The default archive mirror needs no action.</li>
+</ul>
+</main>
+</body>
+</html>
