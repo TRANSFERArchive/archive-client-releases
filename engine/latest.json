@@ -1,10 +1,10 @@
 {
   "manifestVersion": 1,
-  "version": "0.10.1",
-  "engineImage": "ghcr.io/transferarchive/archive-engine:0.10.1",
-  "engineImageDigest": "sha256:8760b4a71e52cc72c10bb68d94305444e770acb8e6315c7404d05830ad80417a",
+  "version": "0.10.3",
+  "engineImage": "ghcr.io/transferarchive/archive-engine:0.10.3",
+  "engineImageDigest": "sha256:3b8a08d3cd2bdf6a3e02671cdcdb6dc80017653a3ef9b32d4f221ae244879a7a",
   "managedUpgradeEligible": true,
   "minClientVersion": "0.7.0",
-  "publishedAt": "2026-12-13T01:09:47Z",
-  "releaseNotesUrl": "https://transferarchive.github.io/archive-client-releases/engine/notes/0.10.1.html"
+  "publishedAt": "2026-12-14T09:30:38Z",
+  "releaseNotesUrl": "https://transferarchive.github.io/archive-client-releases/engine/notes/0.10.3.html"
 }
